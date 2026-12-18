@@ -1,0 +1,26 @@
+{
+  "name": "signa-handsense",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 4174",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --port 4174",
+    "sync-ort": "node -e \"const fs=require('node:fs'),p=require('node:path'),s='node_modules/onnxruntime-web/dist',d='public/ort';fs.rmSync(d,{recursive:true,force:true});fs.mkdirSync(d,{recursive:true});fs.copyFileSync(p.join(s,'ort-wasm-simd-threaded.wasm'),p.join(d,'ort-wasm-simd-threaded.wasm'));\""
+  },
+  "dependencies": {
+    "onnxruntime-web": "^1.31.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "three": "^0.172.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/three": "^0.172.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.7.2",
+    "vite": "^6.1.0"
+  }
+}

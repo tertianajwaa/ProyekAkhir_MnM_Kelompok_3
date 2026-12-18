@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "signa-trainer"
+version = "0.1.0"
+description = "Signa HandSense Stage 2 AI trainer and local training service"
+requires-python = ">=3.10"
+dependencies = [
+    "torch",
+    "onnx",
+    "onnxscript",
+    "onnxruntime",
+    "scikit-learn",
+    "numpy",
+    "fastapi",
+    "uvicorn",
+    "httpx",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+]
+
+[project.scripts]
+signa-train = "signa_trainer.train:main"
+signa-trainer-server = "signa_trainer.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/signa_trainer"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
